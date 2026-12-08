@@ -803,6 +803,48 @@
         .mail-btn:active {
             transform: scale(0.97);
         }
+        /* Ангиллын картуудын өнгө: улаан дэвсгэрт таарсан шинэ жилийн өнгө (ногоон, алт, ягаан-улаан, цагаан) */
+        .cat-card.cat-tursun-huu,
+        .cat-card.cat-sevleg-ohin,
+        .cat-card.cat-bair,
+        .cat-card.cat-meeting {
+            background: linear-gradient(145deg, #1f7a3f, #0f4d26) !important;
+            border: 1px solid rgba(253, 224, 71, 0.6) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .cat-card.cat-tursun-ohin,
+        .cat-card.cat-sevleg-huu,
+        .cat-card.cat-zolgoltol {
+            background: linear-gradient(145deg, #b8860b, #7a5204) !important;
+            border: 1px solid rgba(253, 224, 71, 0.7) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .cat-card.cat-clickable {
+            background: linear-gradient(145deg, #7a1030, #4a0a1c) !important;
+            border: 1px solid rgba(253, 224, 71, 0.7) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .cat-card.cat-xmas {
+            background: linear-gradient(145deg, #fff7ed, #fde2c8) !important;
+            border: 1px solid rgba(184, 134, 11, 0.8) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+        }
+
+        .cat-card.cat-xmas .cat-name {
+            color: #9f1239;
+        }
+
+        .cat-card.cat-baishing {
+            background: linear-gradient(145deg, #1f7a3f, #0f4d26) !important;
+            border: 1px solid rgba(253, 224, 71, 0.6) !important;
+        }
+
+        html {
+            overflow-x: hidden;
+        }
     </style>
 </head>
 <body>
@@ -914,7 +956,7 @@
         </div>
 
         <!-- Бодит загварууд (Хайлтаар шүүгдэх хэсэг) -->
-        <div class="invitation-section" data-name="шинэ жил шинэ жилийн баяр шинэ жилийн загвар галт тэрэгтэй гацууртай цасан ширхэгтэй дугтуйтай">
+        <div class="invitation-section" data-name="шинэ жил шинэ жилийн баяр шинэ жилийн загвар галт тэрэгтэй гацууртай цасан ширхэгтэй дугтуйтай дарж нээгддэг урилга 2027">
             <div id="xmasSection" class="section-heading" style="margin-top: 15px;">Шинэ жил</div>
             <div class="v-card-slider">
                 <!-- Галт тэрэгтэй загвар -->
@@ -963,6 +1005,18 @@
                     <div class="v-card-info">
                         <span class="v-card-title">Дугтуйтай загвар</span>
                         <a href="https://www.facebook.com/share/r/1AEvCPReMV/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
+                    </div>
+                </div>
+                <!-- Дарж нээгддэг (2027) -->
+                <div class="v-card xmas">
+                    <div class="v-card-media">
+                        <a href="https://2027-liart.vercel.app/" target="_blank" rel="noopener noreferrer" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <img loading="lazy" src="https://files.catbox.moe/zgnl1j.png" alt="Дарж нээгддэг" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                        </a>
+                    </div>
+                    <div class="v-card-info">
+                        <span class="v-card-title">Дарж нээгддэг</span>
+                        <a href="https://2027-liart.vercel.app/" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
                     </div>
                 </div>
             </div>
