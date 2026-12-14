@@ -1,2099 +1,1051 @@
-
-
 <!DOCTYPE html>
-
 <html lang="mn">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Цахим Урилга</title>
-
 <meta property="og:type" content="website">
-
 <meta property="og:title" content="Цахим урилга - Таны баярын эхлэл">
-
 <meta property="og:description" content="Төрсөн өдөр, сэвлэг үргээх, шинэ байр болон бусад баярын урилгын загварууд.">
-
 <meta property="og:image" content="https://invite-xi-ashen.vercel.app/preview.PNG">
-
 <meta property="og:image:width" content="1200">
-
 <meta property="og:image:height" content="630">
-
 <meta property="og:url" content="https://amethyst-drum.vercel.app">
-
 <meta name="twitter:card" content="summary_large_image">
-
 <style>
-
 * {
-
     margin:0;
-
     padding:0;
-
     box-sizing:border-box;
-
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-
     scroll-behavior:smooth!important;
-
 }
-
 html {overflow-x:hidden;scroll-behavior:smooth;}
-
 body {
-
     background:linear-gradient(160deg,#d32f2f,#b71c1c,#8e1534,#b71c1c,#d32f2f)!important;
-
     background-size:100% 300%!important;
-
     animation:bgShiftV 26s ease-in-out infinite;
-
     color:#F1F5F0!important;
-
     min-height:100vh;
-
     display:flex;
-
     flex-direction:column;
-
     align-items:center;
-
     padding:20px 20px 100px;
-
     position:relative;
-
     overflow-x:hidden;
-
     -webkit-overflow-scrolling:touch;
-
 }
-
 @keyframes bgShiftV {
-
     0%{background-position:50% 0%}
-
     50%{background-position:50% 100%}
-
     100%{background-position:50% 0%}
-
 }
-
 .bg-fx {
-
     position:fixed;inset:0;overflow:hidden;
-
     pointer-events:none;z-index:0;
-
 }
-
 .garland {
-
     position:absolute;top:0;left:0;width:100%;height:48px;
-
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='48' viewBox='0 0 92 48'%3E%3Cpath d='M0,4 Q46,40 92,4' fill='none' stroke='%23300710' stroke-width='2'/%3E%3C/svg%3E");
-
     background-repeat:repeat-x;
-
 }
-
 .bulb {
-
     position:absolute;width:10px;height:14px;
-
     border-radius:50% 50% 55% 55%;
-
     animation:bulbBlink 1.8s ease-in-out infinite alternate;
-
 }
-
 @keyframes bulbBlink {
-
     from{opacity:.45;box-shadow:0 0 3px currentColor}
-
     to{opacity:1;box-shadow:0 0 14px 4px currentColor}
-
 }
-
 .snowflake {
-
     position:absolute;top:-20px;color:white;line-height:1;
-
     opacity:.9;animation:snowFall linear infinite;
-
     text-shadow:0 0 6px rgba(255,255,255,.8);
-
 }
-
 @keyframes snowFall {
-
     0%{transform:translateY(0) translateX(0) rotate(0)}
-
     50%{transform:translateY(55vh) translateX(var(--sway)) rotate(180deg)}
-
     100%{transform:translateY(115vh) translateX(0) rotate(360deg)}
-
 }
-
 .snow-hills {position:absolute;left:0;bottom:0;width:100%;height:110px}
-
 .xmas-tree {position:absolute;bottom:18px;opacity:.55}
-
 .xmas-tree.t1{left:4%;width:54px}
-
 .xmas-tree.t2{left:14%;width:38px;bottom:26px}
-
 .xmas-tree.t3{right:5%;width:60px}
-
 .xmas-tree.t4{right:17%;width:40px;bottom:28px}
-
 .tree-star {animation:starPulse 2s ease-in-out infinite alternate;transform-origin:center}
-
 @keyframes starPulse {from{opacity:.5}to{opacity:1}}
-
 @keyframes fadeInSlide {
-
     0%{opacity:0;transform:translateY(20px)}
-
     100%{opacity:1;transform:translateY(0)}
-
 }
-
 .container {
-
     width:100%;max-width:440px;
-
     display:flex;flex-direction:column;gap:20px;
-
     z-index:2;animation:fadeInSlide 1s ease-out forwards;
-
 }
-
 .sparkles-container {
-
     position:fixed;top:0;left:0;width:100%;height:100%;
-
     pointer-events:none;z-index:999;
-
 }
-
 .sparkle {
-
     position:absolute;background:#fde047;border-radius:50%;
-
     animation:sparkleAnim linear infinite;
-
     box-shadow:0 0 10px #fde047,0 0 20px white;opacity:.8;
-
 }
-
 @keyframes sparkleAnim {
-
     0%{transform:translateY(-10vh) scale(.4);opacity:.1}
-
     50%{opacity:.9;transform:translateY(50vh) scale(1.2)}
-
     100%{transform:translateY(105vh) scale(.4);opacity:.1}
-
 }
-
 .click-star {
-
     position:fixed;pointer-events:none;font-size:14px;
-
     transform:translate(-50%,-50%) scale(.3);
-
     animation:starBurst .7s ease-out forwards;
-
     z-index:99999;user-select:none;
-
 }
-
 @keyframes starBurst {
-
     0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}
-
     50%{opacity:.9;transform:translate(var(--dx),var(--dy)) scale(1) rotate(180deg)}
-
     100%{opacity:0;transform:translate(calc(var(--dx)*1.5),calc(var(--dy)*1.5)) scale(.5) rotate(360deg)}
-
 }
-
 .brand-header {
-
     text-align:center;padding:10px 0 5px;
-
     animation:fadeInSlide 1.2s ease-out forwards;
-
 }
-
 .brand-logo-box {
-
     width:75px;height:75px;
-
     background:linear-gradient(135deg,#f0cf6e,#b8902a)!important;
-
     border-radius:20px;margin:0 auto 8px;
-
     display:flex;align-items:center;justify-content:center;
-
     overflow:hidden;box-shadow:0 8px 25px rgba(212,175,55,.6)!important;
-
     border:1px solid rgba(255,255,255,.5);
-
     animation:pulseGlow 3s ease-in-out infinite alternate;
-
     transition:transform .3s ease;
-
 }
-
 .brand-logo-box img {width:100%;height:100%;object-fit:cover}
-
 .brand-logo-box:hover {transform:scale(1.05) rotate(3deg)}
-
 @keyframes pulseGlow {
-
     0%{box-shadow:0 8px 20px rgba(212,175,55,.4)}
-
     100%{box-shadow:0 8px 30px rgba(245,217,122,.8)}
-
 }
-
 .brand-header h1 {
-
     font-size:20px;font-weight:800;letter-spacing:.5px;
-
     color:white;margin-bottom:2px;
-
 }
-
 .brand-header p {
-
     font-size:11px;color:#e8c766!important;
-
     letter-spacing:2px;text-transform:uppercase;font-weight:600;
-
 }
-
 .search-box {position:relative;width:100%}
-
 .search-input {
-
     width:100%;padding:14px 18px 14px 45px;
-
     background:rgba(20,30,70,.6);
-
     border:1px solid rgba(212,175,55,.5);
-
     border-radius:16px;color:white;font-size:14px;
-
     outline:none;backdrop-filter:blur(10px);
-
     box-shadow:0 4px 15px rgba(0,0,0,.3);
-
     transition:all .3s ease;
-
 }
-
 .search-input::placeholder {color:#c9b26a}
-
 .search-input:focus {
-
     border-color:#f5d97a;
-
     box-shadow:0 0 20px rgba(212,175,55,.5);
-
 }
-
 .search-icon {
-
     position:absolute;left:15px;top:50%;
-
     transform:translateY(-50%);font-size:16px;pointer-events:none;
-
 }
-
 .section-heading {
-
     font-size:15px;font-weight:700;color:#e8c766!important;
-
     margin:5px 0 2px 5px;
-
 }
-
 .categories-grid {
-
     display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
-
 }
-
 .cat-card {
-
     backdrop-filter:blur(15px);border-radius:16px;
-
     padding:15px 12px;text-align:center;cursor:pointer;
-
     transition:all .35s cubic-bezier(.4,0,.2,1);
-
     box-shadow:0 5px 15px rgba(0,0,0,.3);
-
     display:flex;flex-direction:column;
-
     align-items:center;justify-content:center;gap:6px;
-
 }
-
 .cat-card:hover {
-
     transform:translateY(-5px) scale(1.02);
-
     box-shadow:0 8px 25px rgba(255,255,255,.25);
-
 }
-
 .cat-card:active {transform:scale(.97)}
-
 .cat-icon {font-size:24px;transition:transform .3s ease}
-
 .cat-card:hover .cat-icon {transform:scale(1.15)}
-
 .cat-name {font-size:12px;font-weight:700;color:#f8fafc;line-height:1.3}
 
-/* Ангилал бүрийн ялгаатай өнгө */
-
+/* Ангилал бүрийн өнгө */
 .cat-card.cat-tursun-huu {
-
     background:linear-gradient(145deg,#0284c7,#075985)!important;
-
     border:1px solid #7dd3fc!important;
-
 }
-
 .cat-card.cat-tursun-ohin {
-
     background:linear-gradient(145deg,#ec4899,#9d174d)!important;
-
     border:1px solid #f9a8d4!important;
-
 }
-
 .cat-card.cat-sevleg-huu {
-
     background:linear-gradient(145deg,#0ea5e9,#075985)!important;
-
     border:1px solid #7dd3fc!important;
-
 }
-
 .cat-card.cat-sevleg-ohin {
-
     background:linear-gradient(145deg,#e11d48,#881337)!important;
-
     border:1px solid #fda4af!important;
-
 }
-
 .cat-card.cat-bair {
-
     background:linear-gradient(145deg,#d97706,#78350f)!important;
-
     border:1px solid #fcd34d!important;
-
 }
-
 .cat-card.cat-xmas {
-
     background:linear-gradient(145deg,#fff7ed,#fde2c8)!important;
-
     border:1px solid #e8c766!important;
-
 }
-
 .cat-card.cat-xmas .cat-name {color:#9f1239}
-
 .cat-card.cat-zolgoltol {
-
     background:linear-gradient(145deg,#dc2626,#7f1d1d)!important;
-
     border:1px solid #fca5a5!important;
-
 }
-
 .cat-card.cat-meeting {
-
     background:linear-gradient(145deg,#7c3aed,#4c1d95)!important;
-
     border:1px solid #c4b5fd!important;
-
 }
-
 .cat-card.cat-wedding {
-
     background:linear-gradient(145deg,#db2777,#831843)!important;
-
     border:1px solid #f9a8d4!important;
-
 }
-
 .cat-card.cat-medal {
-
     background:linear-gradient(145deg,#d4a017,#78520a)!important;
-
     border:1px solid #fde047!important;
-
 }
 
 .v-card-slider {
-
     display:flex;gap:15px;overflow-x:auto;
-
     scroll-snap-type:x mandatory;padding:5px 2px 15px;
-
     scrollbar-width:none;scroll-behavior:smooth;
-
 }
-
 .v-card-slider::-webkit-scrollbar {display:none}
-
 .v-card {
-
     min-width:230px;backdrop-filter:blur(15px);
-
     border-radius:20px;overflow:hidden;
-
     scroll-snap-align:start;
-
     box-shadow:0 10px 30px rgba(0,0,0,.4);
-
     display:flex;flex-direction:column;
-
     transition:all .4s cubic-bezier(.4,0,.2,1);
-
 }
-
 .v-card:hover {
-
     transform:translateY(-6px);
-
     box-shadow:0 18px 40px rgba(255,255,255,.2);
-
 }
-
 .v-card-media {
-
     width:100%;aspect-ratio:9/16;
-
     display:flex;flex-direction:column;
-
     align-items:center;justify-content:center;
-
     padding:10px;text-align:center;position:relative;
-
     border-bottom:2px solid rgba(255,255,255,.2);
-
 }
-
+.v-card-media a {
+    width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;
+}
 .v-card-media img {
-
     width:100%;height:100%;object-fit:cover;border-radius:12px;
-
 }
-
-.video-badge {
-
-    width:65px;height:65px;border-radius:50%;
-
-    display:flex;flex-direction:column;
-
-    align-items:center;justify-content:center;
-
-    margin-bottom:10px;box-shadow:0 8px 25px rgba(0,0,0,.5);
-
-    transition:transform .3s ease;
-
-}
-
-.v-card:hover .video-badge {transform:scale(1.12)}
-
-.video-badge-icon {font-size:20px}
-
-.video-badge-text {
-
-    font-size:9px;font-weight:800;color:white;
-
-    letter-spacing:.5px;text-transform:uppercase;
-
-}
-
 .v-card-info {
-
     padding:14px;display:flex;flex-direction:column;
-
     justify-content:space-between;align-items:center;
-
     gap:10px;height:95px;text-align:center;
-
 }
-
 .v-card-title {
-
     font-size:13px;font-weight:700;color:#f8fafc;white-space:nowrap;
-
 }
-
 .mini-action-btn {
-
     background:linear-gradient(135deg,#f0cf6e,#b8902a)!important;
-
     color:#1a1405;border:none;padding:8px 12px;
-
     border-radius:12px;font-size:12px;font-weight:800;
-
     cursor:pointer;text-decoration:none;width:100%;
-
     display:block;text-align:center;
-
     box-shadow:0 4px 15px rgba(212,175,55,.6)!important;
-
     transition:all .3s cubic-bezier(.4,0,.2,1);
-
 }
-
 .mini-action-btn:hover {
-
     opacity:.95;transform:scale(1.03);
-
     background:linear-gradient(135deg,#fde68a,#d4af37)!important;
-
 }
-
 .mini-action-btn:active {transform:scale(.97)}
 
 /* Загваруудын өнгө */
-
-.cat-tursun-huu,.v-card.tursun-huu {
-
+.v-card.tursun-huu {
     background:rgba(2,132,199,.45)!important;
-
     border:1px solid rgba(56,189,248,.6)!important;
-
 }
-
 .v-card.tursun-huu .v-card-media {
-
     background:radial-gradient(circle at center,rgba(56,189,248,.5),rgba(7,26,46,.95)),linear-gradient(135deg,#0284c7,#0369a1)!important;
-
 }
-
-.v-card.tursun-huu .video-badge {border:2px solid #38bdf8;background:#071a2e}
-
 .v-card.tursun-huu .v-card-info {background:#0c4a6e}
 
-.cat-tursun-ohin,.v-card.tursun-ohin {
-
+.v-card.tursun-ohin {
     background:rgba(219,39,119,.45)!important;
-
     border:1px solid rgba(244,114,182,.6)!important;
-
 }
-
 .v-card.tursun-ohin .v-card-media {
-
     background:radial-gradient(circle at center,rgba(244,114,182,.5),rgba(50,10,30,.95)),linear-gradient(135deg,#db2777,#831843)!important;
-
 }
-
-.v-card.tursun-ohin .video-badge {border:2px solid #f472b6;background:#320a1e}
-
 .v-card.tursun-ohin .v-card-info {background:#500724}
 
-.cat-sevleg-huu,.v-card.sevleg-huu {
-
+.v-card.sevleg-huu {
     background:rgba(14,165,233,.45)!important;
-
     border:1px solid rgba(125,211,252,.6)!important;
-
 }
-
 .v-card.sevleg-huu .v-card-media {
-
     background:radial-gradient(circle at center,rgba(125,211,252,.5),rgba(8,30,48,.95)),linear-gradient(135deg,#0ea5e9,#0369a1)!important;
-
 }
-
-.v-card.sevleg-huu .video-badge {border:2px solid #7dd3fc;background:#082f49}
-
 .v-card.sevleg-huu .v-card-info {background:#082f49}
 
-.cat-sevleg-ohin,.v-card.sevleg-ohin {
-
+.v-card.sevleg-ohin {
     background:rgba(225,29,72,.45)!important;
-
     border:1px solid rgba(253,164,175,.6)!important;
-
 }
-
 .v-card.sevleg-ohin .v-card-media {
-
     background:radial-gradient(circle at center,rgba(253,164,175,.5),rgba(46,11,24,.95)),linear-gradient(135deg,#e11d48,#881337)!important;
-
 }
-
-.v-card.sevleg-ohin .video-badge {border:2px solid #fda4af;background:#2e0b18}
-
 .v-card.sevleg-ohin .v-card-info {background:#4c0519}
 
-.cat-bair,.v-card.bair {
-
+.v-card.bair {
     background:rgba(217,119,6,.45)!important;
-
     border:1px solid rgba(252,211,77,.6)!important;
-
 }
-
 .v-card.bair .v-card-media {
-
     background:radial-gradient(circle at center,rgba(252,211,77,.5),rgba(41,24,8,.95)),linear-gradient(135deg,#d97706,#78350f)!important;
-
 }
-
-.v-card.bair .video-badge {border:2px solid #fcd34d;background:#291808}
-
 .v-card.bair .v-card-info {background:#451a03}
 
-.cat-xmas,.v-card.xmas {
-
+.v-card.xmas {
     background:rgba(30,41,59,.55)!important;
-
     border:1px solid rgba(148,163,184,.6)!important;
-
 }
-
 .v-card.xmas .v-card-media {
-
     background:radial-gradient(circle at center,rgba(148,163,184,.4),rgba(15,23,42,.95)),linear-gradient(135deg,#334155,#0f172a)!important;
-
 }
-
-.v-card.xmas .video-badge {border:2px solid #94a3b8;background:#0f172a}
-
 .v-card.xmas .v-card-info {background:#020617}
 
-.cat-zolgoltol,.v-card.zolgoltol {
-
+.v-card.zolgoltol {
     background:rgba(220,38,38,.45)!important;
-
     border:1px solid rgba(252,165,165,.6)!important;
-
 }
-
 .v-card.zolgoltol .v-card-media {
-
     background:radial-gradient(circle at center,rgba(252,165,165,.4),rgba(60,10,15,.95)),linear-gradient(135deg,#dc2626,#991b1b)!important;
-
 }
-
-.v-card.zolgoltol .video-badge {border:2px solid #e8c766;background:#3c0a0f}
-
 .v-card.zolgoltol .v-card-info {background:#7f1d1d}
 
-.cat-meeting,.v-card.meeting {
-
+.v-card.meeting {
     background:rgba(109,40,217,.45)!important;
-
     border:1px solid rgba(196,181,253,.6)!important;
-
 }
-
 .v-card.meeting .v-card-media {
-
     background:radial-gradient(circle at center,rgba(196,181,253,.4),rgba(30,10,50,.95)),linear-gradient(135deg,#6d28d9,#4c1d95)!important;
-
 }
-
-.v-card.meeting .video-badge {border:2px solid #c4b5fd;background:#1e0a32}
-
 .v-card.meeting .v-card-info {background:#3b0764}
 
-/* Одон медаль */
-
 .v-card.medal {
-
     background:rgba(180,130,10,.45)!important;
-
     border:1px solid rgba(253,224,71,.7)!important;
-
 }
-
 .v-card.medal .v-card-media {
-
     background:radial-gradient(circle at center,rgba(253,224,71,.45),rgba(56,35,5,.95)),linear-gradient(135deg,#b8860b,#713f12)!important;
-
 }
-
-.v-card.medal .video-badge {border:2px solid #fde047;background:#382305}
-
 .v-card.medal .v-card-info {background:#713f12}
 
-/* Хурим */
-
 .v-card.wedding {
-
     background:rgba(190,24,93,.45)!important;
-
     border:1px solid rgba(249,168,212,.7)!important;
-
 }
-
 .v-card.wedding .v-card-media {
-
     background:radial-gradient(circle at center,rgba(249,168,212,.45),rgba(60,10,35,.95)),linear-gradient(135deg,#db2777,#831843)!important;
-
 }
-
-.v-card.wedding .video-badge {border:2px solid #f9a8d4;background:#3c0a23}
-
 .v-card.wedding .v-card-info {background:#500724}
 
-/* Дарж нээгддэг загварын карт */
-
 .v-card.clickable {
-
     background:rgba(180,83,9,.45)!important;
-
     border:1px solid rgba(251,191,36,.65)!important;
-
 }
-
 .v-card.clickable .v-card-media {
-
     background:radial-gradient(circle at center,rgba(251,191,36,.45),rgba(56,12,28,.95)),linear-gradient(135deg,#b45309,#421326)!important;
-
 }
-
-.v-card.clickable .video-badge {border:2px solid #fcd34d;background:#380c1c}
-
 .v-card.clickable .v-card-info {background:#450a0a}
 
 /* Floating Dock */
-
 .floating-dock {
-
     position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
-
     width:75%;max-width:350px;background:rgba(10,17,40,.95)!important;
-
     backdrop-filter:blur(25px);border:1px solid rgba(212,175,55,.5)!important;
-
     border-radius:25px;display:flex;justify-content:space-around;
-
     padding:12px 0;box-shadow:0 10px 40px rgba(0,0,0,.8);z-index:1000;
-
 }
-
 .dock-item {
-
     display:flex;flex-direction:column;align-items:center;
-
     color:#e8c766!important;text-decoration:none;
-
     font-size:11px;gap:4px;cursor:pointer;
-
     transition:all .3s ease;font-weight:600;
-
 }
-
 .dock-item.active,.dock-item:hover {color:#fde68a!important;transform:scale(1.15)}
-
 .dock-item svg {width:22px;height:22px;fill:currentColor}
-
 .back-to-top {
-
     position:fixed;bottom:85px;right:20px;width:44px;height:44px;
-
     background:linear-gradient(135deg,#f0cf6e,#b8902a);
-
     color:#1a1405;border:1px solid rgba(255,255,255,.4);
-
     border-radius:50%;display:flex;align-items:center;justify-content:center;
-
     cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.5);
-
     z-index:998;opacity:0;visibility:hidden;
-
     transition:all .35s cubic-bezier(.4,0,.2,1);text-decoration:none;
-
 }
-
 .back-to-top svg {width:22px;height:22px;fill:currentColor;transition:transform .3s}
-
 .back-to-top.show {opacity:1;visibility:visible}
-
 .back-to-top:hover {transform:scale(1.15) rotate(360deg);background:linear-gradient(135deg,#fde68a,#d4af37)}
-
 .back-to-top:hover svg {transform:translateY(-2px)}
-
 .back-to-top:active {transform:scale(.9)}
-
 .music-toggle-btn {
-
     position:fixed;bottom:85px;left:20px;width:44px;height:44px;
-
     background:linear-gradient(135deg,#f0cf6e,#b8902a);
-
     color:#1a1405;border:1px solid rgba(255,255,255,.4);
-
     border-radius:50%;display:flex;align-items:center;justify-content:center;
-
     cursor:pointer;box-shadow:0 6px 20px rgba(212,175,55,.5);
-
     z-index:999;font-size:18px;transition:transform .3s ease;
-
 }
-
 .order-btn-box {
-
     background:rgba(20,30,70,.55)!important;
-
     border:1px solid rgba(212,175,55,.5)!important;
-
     border-radius:20px;padding:20px;
-
     box-shadow:0 8px 25px rgba(0,0,0,.4);
-
     display:flex;flex-direction:column;gap:12px;
-
 }
-
 .order-btn-box h3 {color:#f8fafc;font-size:15px;text-align:center}
-
 .info-grid {display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:5px}
-
 .info-card {
-
     background:rgba(10,17,40,.6);
-
     border:1px solid rgba(252,211,77,.4);
-
     border-radius:12px;padding:12px 14px;text-align:left;
-
 }
-
 .info-card h4 {
-
     color:#fde047;font-size:12px;margin-bottom:4px;
-
     display:flex;align-items:center;gap:4px;
-
 }
-
 .info-card p {color:#f1f5f9;font-size:12px;line-height:1.4}
-
 .price-row {
-
     display:flex;justify-content:space-between;align-items:center;
-
     gap:10px;padding:8px 0;border-top:1px dashed rgba(252,211,77,.3);
-
 }
-
 .price-row:first-of-type {border-top:none}
-
 .price-label {font-size:12px;color:#f1f5f9}
-
 .price-value {
-
     font-size:18px;font-weight:800;color:#fde047;
-
     text-shadow:0 0 10px rgba(253,224,71,.4);white-space:nowrap;
-
 }
-
 .floating-order {
-
     position:fixed;bottom:85px;left:50%;transform:translateX(-50%);
-
     padding:0 18px;height:44px;display:flex;align-items:center;
-
     justify-content:center;background:linear-gradient(135deg,#0084ff,#0056b3);
-
     color:white;font-size:13px;font-weight:800;text-decoration:none;
-
     white-space:nowrap;border:1px solid rgba(255,255,255,.4);
-
     border-radius:22px;box-shadow:0 6px 20px rgba(0,132,255,.55);
-
     z-index:998;transition:opacity .3s,transform .3s;
-
 }
-
 .floating-order.hide {
-
     opacity:0;pointer-events:none;
-
     transform:translateX(-50%) translateY(10px);
-
 }
-
 .main-cta {
-
     display:block;width:100%;
-
     background:linear-gradient(135deg,#0084ff,#0056b3)!important;
-
     color:white;text-align:center;padding:14px;border-radius:12px;
-
     text-decoration:none;font-size:14px;font-weight:800;
-
     box-shadow:0 5px 20px rgba(0,132,255,.6)!important;
-
     transition:all .3s cubic-bezier(.4,0,.2,1);
-
 }
-
 .main-cta:hover {opacity:.95;transform:scale(1.03)}
-
 .main-cta:active {transform:scale(.97)}
-
 .mail-btn {
-
     display:flex;align-items:center;justify-content:center;gap:6px;
-
     padding:12px;border-radius:12px;font-size:13px;font-weight:700;
-
     text-decoration:none;color:white;
-
     background:linear-gradient(135deg,#ea4335,#b31412);
-
     border:1px solid rgba(255,182,193,.5);
-
     box-shadow:0 4px 15px rgba(0,0,0,.3);
-
     transition:all .3s;
-
 }
-
 .mail-btn:hover {transform:scale(1.03);opacity:.9}
-
 .mail-btn:active {transform:scale(.97)}
-
 @media(prefers-reduced-motion:reduce) {
-
     body,.bulb,.snowflake,.tree-star {animation:none}
-
 }
-
 </style>
-
 </head>
-
 <body>
-
-<!-- Хөдөлгөөнт шинэ жилийн дэвсгэр -->
-
 <div class="bg-fx" id="bgFx" aria-hidden="true">
-
     <svg class="snow-hills" viewBox="0 0 800 110" preserveAspectRatio="none">
-
         <path fill="#fff" fill-opacity=".28" d="M0,60 C120,20 240,90 380,55 C520,20 660,85 800,45 L800,110 L0,110 Z"/>
-
         <path fill="#fff" fill-opacity=".22" d="M0,80 C140,50 280,105 420,75 C560,45 680,100 800,70 L800,110 L0,110 Z"/>
-
     </svg>
-
     <svg class="xmas-tree t1" viewBox="0 0 60 90"><polygon points="30,6 46,34 14,34" fill="#14532d"/><polygon points="30,22 52,56 8,56" fill="#166534"/><polygon points="30,40 58,80 2,80" fill="#14532d"/><rect x="26" y="80" width="8" height="10" fill="#451a03"/><polygon class="tree-star" points="30,0 32,5 37,5 33,8 34,13 30,10 26,13 27,8 23,5 28,5" fill="#fde047"/></svg>
-
     <svg class="xmas-tree t2" viewBox="0 0 60 90"><polygon points="30,6 46,34 14,34" fill="#14532d"/><polygon points="30,22 52,56 8,56" fill="#166534"/><polygon points="30,40 58,80 2,80" fill="#14532d"/><rect x="26" y="80" width="8" height="10" fill="#451a03"/><polygon class="tree-star" points="30,0 32,5 37,5 33,8 34,13 30,10 26,13 27,8 23,5 28,5" fill="#fde047"/></svg>
-
     <svg class="xmas-tree t3" viewBox="0 0 60 90"><polygon points="30,6 46,34 14,34" fill="#14532d"/><polygon points="30,22 52,56 8,56" fill="#166534"/><polygon points="30,40 58,80 2,80" fill="#14532d"/><rect x="26" y="80" width="8" height="10" fill="#451a03"/><polygon class="tree-star" points="30,0 32,5 37,5 33,8 34,13 30,10 26,13 27,8 23,5 28,5" fill="#fde047"/></svg>
-
     <svg class="xmas-tree t4" viewBox="0 0 60 90"><polygon points="30,6 46,34 14,34" fill="#14532d"/><polygon points="30,22 52,56 8,56" fill="#166534"/><polygon points="30,40 58,80 2,80" fill="#14532d"/><rect x="26" y="80" width="8" height="10" fill="#451a03"/><polygon class="tree-star" points="30,0 32,5 37,5 33,8 34,13 30,10 26,13 27,8 23,5 28,5" fill="#fde047"/></svg>
-
     <div class="garland" id="garland"></div>
-
 </div>
 
 <audio id="bgMusic" loop>
-
     <source src="music.mp3" type="audio/mp3">
-
 </audio>
 
 <button onclick="toggleMusic()" id="musicBtn" class="music-toggle-btn" title="Хөгжим тоглуулах">🎵</button>
-
 <div class="sparkles-container" aria-hidden="true" id="sparkles"></div>
 
 <a href="#" class="back-to-top" id="backToTopBtn" title="Эхлэл рүү очих">
-
     <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
-
 </a>
 
 <div class="container">
-
-    <!-- Лого -->
-
     <div class="brand-header" id="topSection">
-
         <div class="brand-logo-box">
-
-            <a href="https://ibb.co/DZ2D3CS" target="_blank" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
-
+            <a href="https://ibb.co/DZ2D3CS" target="_blank">
                 <img src="https://files.catbox.moe/xvx51r.jpeg" alt="Logo">
-
             </a>
-
         </div>
-
         <h1>Цахим урилга</h1>
-
         <p>Таны баярын эхлэл</p>
-
     </div>
-
-    <!-- Хайлт -->
 
     <div class="search-box">
-
         <span class="search-icon">🔍</span>
-
         <input type="text" id="searchInput" class="search-input"
-
         placeholder="Урилгын нэрээр хайх (жишээ: Шинэ жил, Хурим...)"
-
         onkeyup="filterInvitations()">
-
     </div>
 
-    <!-- Ангиллууд -->
-
     <div class="section-heading" id="categoriesHeading">✨ Урилгын ангилал</div>
-
     <div class="categories-grid" id="categoriesGrid">
-
         <div class="cat-card cat-tursun-huu" onclick="scrollToSection('tursunHuuSection')">
-
             <span class="cat-icon">🧒🏻🎂</span>
-
             <span class="cat-name">1 насны төрсөн өдөр /хүү/</span>
-
         </div>
-
         <div class="cat-card cat-tursun-ohin" onclick="scrollToSection('tursunOhinSection')">
-
             <span class="cat-icon">👧🏻🎂</span>
-
             <span class="cat-name">1 насны төрсөн өдөр /охин/</span>
-
         </div>
-
         <div class="cat-card cat-sevleg-huu" onclick="scrollToSection('sevlegHuuSection')">
-
             <span class="cat-icon">✂️🧒🏻</span>
-
             <span class="cat-name">Сэвлэг үргээх ёслол /хүү/</span>
-
         </div>
-
         <div class="cat-card cat-sevleg-ohin" onclick="scrollToSection('sevlegOhinSection')">
-
             <span class="cat-icon">✂️👧🏻</span>
-
             <span class="cat-name">Сэвлэг үргээх ёслол /охин/</span>
-
         </div>
-
         <div class="cat-card cat-bair" onclick="scrollToSection('bairSection')">
-
             <span class="cat-icon">🏢</span>
-
             <span class="cat-name">Шинэ байрны цайллага</span>
-
         </div>
-
         <div class="cat-card cat-xmas" onclick="scrollToSection('xmasSection')">
-
             <span class="cat-icon">🎄</span>
-
             <span class="cat-name">Шинэ жил</span>
-
         </div>
-
         <div class="cat-card cat-zolgoltol" onclick="scrollToSection('zolgoltolSection')">
-
             <span class="cat-icon">🤝</span>
-
             <span class="cat-name">Золголтын урилга</span>
-
         </div>
-
         <div class="cat-card cat-meeting" onclick="scrollToSection('meetingSection')">
-
             <span class="cat-icon">🎓</span>
-
             <span class="cat-name">Ангийн ойн уулзалт</span>
-
         </div>
-
         <div class="cat-card cat-wedding" onclick="scrollToSection('weddingSection')">
-
             <span class="cat-icon">💍</span>
-
             <span class="cat-name">Хурим</span>
-
         </div>
-
         <div class="cat-card cat-medal" onclick="scrollToSection('medalSection')">
-
             <span class="cat-icon">🏅</span>
-
             <span class="cat-name">Одон медаль</span>
-
         </div>
-
     </div>
 
     <!-- ШИНЭ ЖИЛ -->
-
     <div class="invitation-section" data-name="шинэ жил шинэ жилийн баяр шинэ жилийн загвар галт тэрэгтэй гацууртай цасан ширхэгтэй дугтуйтай 2027">
-
         <div id="xmasSection" class="section-heading" style="margin-top:15px;">🎄 Шинэ жил</div>
-
         <div class="v-card-slider">
-
             <div class="v-card xmas">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/19oPE2FyLy/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/sbkegz.png" alt="Галт тэрэгтэй загвар">
-
+                    <a href="https://www.facebook.com/share/r/19oPE2FyLy/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/sbkegz.png" alt="Галт тэрэгтэй загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Галт тэрэгтэй загвар</span>
-
                     <a href="https://www.facebook.com/share/r/19oPE2FyLy/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card xmas">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1Q2A2LCk8C/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/pkehi7.png" alt="Гацууртай загвар">
-
+                    <a href="https://www.facebook.com/share/r/1Q2A2LCk8C/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/pkehi7.png" alt="Гацууртай загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Гацууртай загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1Q2A2LCk8C/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card xmas">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/19tTwcN2PU/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/7ukde1.png" alt="Цасан ширхэгтэй загвар">
-
+                    <a href="https://www.facebook.com/share/r/19tTwcN2PU/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/7ukde1.png" alt="Цасан ширхэгтэй загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Цасан ширхэгтэй загвар</span>
-
                     <a href="https://www.facebook.com/share/r/19tTwcN2PU/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card xmas">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1AEvCPReMV/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/t5ca7l.png" alt="Дугтуйтай загвар">
-
+                    <a href="https://www.facebook.com/share/r/1AEvCPReMV/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/t5ca7l.png" alt="Дугтуйтай загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Дугтуйтай загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1AEvCPReMV/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card xmas">
-
                 <div class="v-card-media">
-
-                    <a href="https://2027-liart.vercel.app/" target="_blank" rel="noopener noreferrer" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/zgnl1j.png" alt="Дарж нээгддэг">
-
+                    <a href="https://2027-liart.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.catbox.moe/zgnl1j.png" alt="Дарж нээгддэг">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Дарж нээгддэг</span>
-
                     <a href="https://2027-liart.vercel.app/" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- 1 НАСНЫ ТӨРСӨН ӨДӨР ХҮҮ -->
-
     <div class="invitation-section" data-name="1 насны төрсөн өдөр хүү төрсөн өдөр baby boss амьтантай дарж нээгддэг 1">
-
         <div id="tursunHuuSection" class="section-heading" style="margin-top:10px;">🧒🏻🎂 1 насны төрсөн өдөр /хүү/</div>
-
         <div class="v-card-slider">
-
             <div class="v-card tursun-huu">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/18hQV1NbdR/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/7exh7t.jpeg" alt="Baby boss загвар">
-
+                    <a href="https://www.facebook.com/share/r/18hQV1NbdR/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/7exh7t.jpeg" alt="Baby boss загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Baby boss загвар</span>
-
                     <a href="https://www.facebook.com/share/r/18hQV1NbdR/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card tursun-huu">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1JVtQMVWeU/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/yf88i9.jpeg" alt="Амьтантай загвар">
-
+                    <a href="https://www.facebook.com/share/r/1JVtQMVWeU/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/yf88i9.jpeg" alt="Амьтантай загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Амьтантай загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1JVtQMVWeU/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
-            <!-- ШИНЭ ЗАГВАР: ДАРЖ НЭЭГДДЭГ-1 -->
-
             <div class="v-card clickable">
-
                 <div class="v-card-media">
-
-                    <a href="https://files.catbox.moe/9tq1b2.jpeg" target="_blank" rel="noopener noreferrer" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/9tq1b2.jpeg" alt="Дарж нээгддэг-1">
-
+                    <a href="https://files.catbox.moe/9tq1b2.jpeg" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.catbox.moe/9tq1b2.jpeg" alt="Дарж нээгддэг-1">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Дарж нээгддэг-1</span>
-
                     <a href="https://files.catbox.moe/9tq1b2.jpeg" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- 1 НАСНЫ ТӨРСӨН ӨДӨР ОХИН -->
-
     <div class="invitation-section" data-name="1 насны төрсөн өдөр охин торттой загвар амин эрдэнэ дарж нээгддэг">
-
         <div id="tursunOhinSection" class="section-heading" style="margin-top:10px;">👧🏻🎂 1 насны төрсөн өдөр /охин/</div>
-
         <div class="v-card-slider">
-
             <div class="v-card tursun-ohin">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1CB4WuGQJx/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/bp6sxt.jpeg" alt="Торттой загвар">
-
+                    <a href="https://www.facebook.com/share/r/1CB4WuGQJx/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/bp6sxt.jpeg" alt="Торттой загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Торттой загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1CB4WuGQJx/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card clickable">
-
                 <div class="v-card-media">
-
-                    <a href="https://amin-erdene-birthday-invitation.vercel.app/" target="_blank" rel="noopener noreferrer" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/awn5fk.png" alt="Амин-Эрдэнэ">
-
+                    <a href="https://amin-erdene-birthday-invitation.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.catbox.moe/awn5fk.png" alt="Амин-Эрдэнэ">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Дарж нээгддэг</span>
-
                     <a href="https://amin-erdene-birthday-invitation.vercel.app/" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- СЭВЛЭГ ХҮҮ -->
-
     <div class="invitation-section" data-name="сэвлэг үргээх ёслол хүү хээтэй 12 жил">
-
         <div id="sevlegHuuSection" class="section-heading" style="margin-top:10px;">✂️ Сэвлэг үргээх ёслол /хүү/</div>
-
         <div class="v-card-slider">
-
             <div class="v-card sevleg-huu">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1CXfTN3ppE/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/3wd3r5.jpeg" alt="Хээтэй загвар">
-
+                    <a href="https://www.facebook.com/share/r/1CXfTN3ppE/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/3wd3r5.jpeg" alt="Хээтэй загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Хээтэй загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1CXfTN3ppE/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card sevleg-huu">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1EBYj9TiJy/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/r7ecls.jpeg" alt="12 жил загвар">
-
+                    <a href="https://www.facebook.com/share/r/1EBYj9TiJy/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/r7ecls.jpeg" alt="12 жил загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">12 жил загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1EBYj9TiJy/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- СЭВЛЭГ ОХИН -->
-
     <div class="invitation-section" data-name="сэвлэг үргээх ёслол охин сэвлэг">
-
         <div id="sevlegOhinSection" class="section-heading" style="margin-top:10px;">🎀 Сэвлэг үргээх ёслол /охин/</div>
-
         <div class="v-card-slider">
-
             <div class="v-card sevleg-ohin">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1CSVxW8RFX/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/21s0h7.jpeg" alt="Сэвлэг үргээх охин">
-
+                    <a href="https://www.facebook.com/share/r/1CSVxW8RFX/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/21s0h7.jpeg" alt="Сэвлэг үргээх охин">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Сэвлэг үргээх /охин/ - 1</span>
-
                     <a href="https://www.facebook.com/share/r/1CSVxW8RFX/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- ШИНЭ БАЙРНЫ ЦАЙЛЛАГА -->
-
     <div class="invitation-section" data-name="шинэ байрны цайллага байр дугтуйтай дарж нээгддэг 1">
-
         <div id="bairSection" class="section-heading" style="margin-top:10px;">🏠 Шинэ байрны цайллага</div>
-
         <div class="v-card-slider">
-
             <div class="v-card bair">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1CTZEKcdCt/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/92qsd9.jpeg" alt="Дугтуйтай загвар">
-
+                    <a href="https://www.facebook.com/share/r/1CTZEKcdCt/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/92qsd9.jpeg" alt="Дугтуйтай загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Дугтуйтай загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1CTZEKcdCt/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
-            <!-- ШИНЭ ЗАГВАР: ДАРЖ НЭЭГДДЭГ-1 -->
-
             <div class="v-card clickable">
-
                 <div class="v-card-media">
-
-                    <a href="https://iota-pied.vercel.app/" target="_blank" rel="noopener noreferrer" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/yy05b7.png" alt="Дарж нээгддэг-1">
-
+                    <a href="https://iota-pied.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.catbox.moe/yy05b7.png" alt="Дарж нээгддэг-1">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Дарж нээгддэг-1</span>
-
                     <a href="https://iota-pied.vercel.app/" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- ЗОЛГОЛТ -->
-
     <div class="invitation-section" data-name="золголтын урилга золголт цагаан сар хоньтой загвар">
-
         <div id="zolgoltolSection" class="section-heading" style="margin-top:10px;">🤝 Золголтын урилга</div>
-
         <div class="v-card-slider">
-
             <div class="v-card zolgoltol">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1JA5cgnpxb/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/hmsgo8.jpeg" alt="Хоньтой загвар">
-
+                    <a href="https://www.facebook.com/share/r/1JA5cgnpxb/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/hmsgo8.jpeg" alt="Хоньтой загвар">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Хоньтой загвар</span>
-
                     <a href="https://www.facebook.com/share/r/1JA5cgnpxb/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
             <div class="v-card zolgoltol">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/1DbRBeJsJB/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/0tz37m.jpeg" alt="Хоньтой загвар 2">
-
+                    <a href="https://www.facebook.com/share/r/1DbRBeJsJB/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/0tz37m.jpeg" alt="Хоньтой загвар 2">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Хоньтой загвар - 2</span>
-
                     <a href="https://www.facebook.com/share/r/1DbRBeJsJB/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- АНГИЙН ОЙН УУЛЗАЛТ -->
-
     <div class="invitation-section" data-name="ангийн ойн уулзалт">
-
         <div id="meetingSection" class="section-heading" style="margin-top:10px;">🎓 Ангийн ойн уулзалт</div>
-
         <div class="v-card-slider">
-
             <div class="v-card meeting">
-
                 <div class="v-card-media">
-
-                    <a href="https://www.facebook.com/share/r/14uqvnEog76/?mibextid=wwXIfr" target="_blank" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/v479bh.png" alt="Ангийн ойн уулзалт">
-
+                    <a href="https://www.facebook.com/share/r/14uqvnEog76/?mibextid=wwXIfr" target="_blank">
+                        <img src="https://files.catbox.moe/v479bh.png" alt="Ангийн ойн уулзалт">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Ангийн ойн уулзалт - 1</span>
-
                     <a href="https://www.facebook.com/share/r/14uqvnEog76/?mibextid=wwXIfr" target="_blank" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- ХУРИМ -->
-
     <div class="invitation-section" data-name="хурим хуримын урилга wedding гэрлэх ёслол">
-
         <div id="weddingSection" class="section-heading" style="margin-top:10px;">💍 Хурим</div>
-
         <div class="v-card-slider">
-
             <div class="v-card wedding">
-
                 <div class="v-card-media">
-
-                    <a href="https://crimson-cable-six.vercel.app/" target="_blank" rel="noopener noreferrer" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/ke4e7h.png" alt="Хуримын урилга">
-
+                    <a href="https://crimson-cable-six.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.catbox.moe/ke4e7h.png" alt="Хуримын урилга">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Хуримын урилга</span>
-
                     <a href="https://crimson-cable-six.vercel.app/" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- ОДОН МЕДАЛЬ -->
-
     <div class="invitation-section" data-name="одон медаль алдарт эхийн одон одон медалийн урилга">
-
         <div id="medalSection" class="section-heading" style="margin-top:10px;">🏅 Одон медаль</div>
-
         <div class="v-card-slider">
-
             <div class="v-card medal">
-
                 <div class="v-card-media">
-
-                    <a href="https://aldartehiin.vercel.app" target="_blank" rel="noopener noreferrer" style="width:100%;height:100%">
-
-                        <img loading="lazy" src="https://files.catbox.moe/fo6jdw.png" alt="Алдарт эхийн одон">
-
+                    <a href="https://aldartehiin.vercel.app" target="_blank" rel="noopener noreferrer">
+                        <img src="https://files.catbox.moe/fo6jdw.png" alt="Алдарт эхийн одон">
                     </a>
-
                 </div>
-
                 <div class="v-card-info">
-
                     <span class="v-card-title">Алдарт эхийн одон</span>
-
                     <a href="https://aldartehiin.vercel.app" target="_blank" rel="noopener noreferrer" class="mini-action-btn">Үзэх ↗</a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- ЗАХИАЛГА -->
-
     <div class="order-btn-box" id="orderBox">
-
         <h3>Захиалга өгөх болон нөхцөл</h3>
-
         <div class="info-grid">
-
             <div class="info-card">
-
                 <h4>⏳ Хугацаа</h4>
-
                 <p>Захиалга баталгаажсанаас хойш <strong>1–2 цагийн</strong> дотор бэлэн болно.</p>
-
             </div>
-
             <div class="info-card">
-
                 <h4>💰 Төлбөр & Үнэ</h4>
-
                 <div class="price-row">
-
                     <span class="price-label">Бэлэн загвар</span>
-
                     <span class="price-value">15'000 – 20'000₮</span>
-
                 </div>
-
                 <div class="price-row">
-
                     <span class="price-label">Дарж нээгддэг урилга</span>
-
                     <span class="price-value">30'000₮</span>
-
                 </div>
-
             </div>
-
         </div>
-
         <p style="color:#e8c766;font-size:11px;text-align:center;">Хүссэн загвараа түргэн шуурхай захиалаарай.</p>
-
         <a href="https://www.facebook.com/share/1DvTBRbLjf/" target="_blank" class="main-cta">
-
             💬 Messenger чатаар захиалах
-
         </a>
-
         <a href="mailto:tsahimurilga6@gmail.com" class="mail-btn">
-
             ✉️ tsahimurilga6@gmail.com руу имэйл бичих
-
         </a>
-
     </div>
-
 </div>
 
-<!-- Хөвөх захиалах товч -->
-
 <a href="https://www.facebook.com/share/1DvTBRbLjf/" target="_blank" class="floating-order" id="floatingOrder">
-
     💬 Захиалах
-
 </a>
 
-<!-- Доод цэс -->
-
 <nav class="floating-dock">
-
     <a href="#" class="dock-item active" onclick="scrollToSection('topSection');return false;">
-
         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-
         Нүүр
-
     </a>
-
     <a href="#" class="dock-item" onclick="scrollToSection('xmasSection');return false;">
-
         <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4v4zm-6 4h4V4H4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
-
         Загварууд
-
     </a>
-
 </nav>
 
 <script>
-
-// Ангилал руу гүйлгэх
-
 function scrollToSection(sectionId) {
-
     const section=document.getElementById(sectionId);
-
     if(section) section.scrollIntoView({behavior:'smooth'});
-
 }
-
-// Хөгжим асаах, унтраах
 
 function toggleMusic() {
-
     const music=document.getElementById("bgMusic");
-
     const btn=document.getElementById("musicBtn");
-
     if(music.paused) {
-
         music.play().then(()=>{
-
             btn.style.transform="scale(1.15) rotate(360deg)";
-
             btn.innerHTML="🔊";
-
         }).catch(()=>{
-
             btn.innerHTML="🎵";
-
         });
-
     } else {
-
         music.pause();
-
         btn.style.transform="scale(1)";
-
         btn.innerHTML="🎵";
-
     }
-
 }
 
-// Од, оч үүсгэх
-
 (function(){
-
     const container=document.getElementById('sparkles');
-
     for(let i=0;i<40;i++){
-
         const sparkle=document.createElement('div');
-
         sparkle.className='sparkle';
-
         sparkle.style.left=Math.random()*100+'%';
-
         const size=Math.random()*5+2;
-
         sparkle.style.width=size+'px';
-
         sparkle.style.height=size+'px';
-
         sparkle.style.animationDuration=(Math.random()*3+2)+'s';
-
         sparkle.style.animationDelay=(Math.random()*3)+'s';
-
         container.appendChild(sparkle);
-
     }
-
 })();
-
-// Дэлгэц дээр дарахад од цацрах
 
 document.addEventListener('click',function(e){
-
     if(e.target.closest('a') || e.target.closest('button') || e.target.closest('input')) return;
-
     const symbols=['⭐','✨','🌟','💫','✦'];
-
     const colors=['#fde047','#f472b6','#ffffff','#38bdf8','#fb7185'];
-
     for(let i=0;i<7;i++){
-
         const star=document.createElement('div');
-
         star.className='click-star';
-
         star.innerText=symbols[Math.floor(Math.random()*symbols.length)];
-
         star.style.color=colors[Math.floor(Math.random()*colors.length)];
-
         const angle=Math.random()*Math.PI*2;
-
         const distance=30+Math.random()*50;
-
         const dx=Math.cos(angle)*distance;
-
         const dy=Math.sin(angle)*distance;
-
         star.style.setProperty('--dx',dx+'px');
-
         star.style.setProperty('--dy',dy+'px');
-
         star.style.left=e.clientX+'px';
-
         star.style.top=e.clientY+'px';
-
         document.body.appendChild(star);
-
         setTimeout(()=>star.remove(),700);
-
     }
-
 });
-
-// Хайлтын функц
 
 function filterInvitations() {
-
     const input=document.getElementById('searchInput').value.toLowerCase().trim();
-
     const sections=document.querySelectorAll('.invitation-section');
-
     const heading=document.getElementById('categoriesHeading');
-
     const grid=document.getElementById('categoriesGrid');
-
     if(input===""){
-
         heading.style.display="block";
-
         grid.style.display="grid";
-
         sections.forEach(sec=>sec.style.display="block");
-
         return;
-
     }
-
     heading.style.display="none";
-
     grid.style.display="none";
-
     sections.forEach(sec=>{
-
         const name=(sec.getAttribute('data-name')||'').toLowerCase();
-
         sec.style.display=name.includes(input)?"block":"none";
-
     });
-
 }
-
-// Захиалгын хэсэг харагдах үед хөвөх товч нуух
 
 const floatingOrder=document.getElementById('floatingOrder');
-
 const orderBox=document.getElementById('orderBox');
-
 if('IntersectionObserver' in window){
-
     new IntersectionObserver(entries=>{
-
         entries.forEach(en=>{
-
             floatingOrder.classList.toggle('hide',en.isIntersecting);
-
         });
-
     },{threshold:0.1}).observe(orderBox);
-
 }
 
-// Шинэ жилийн гирлянд, гэрэл, цас
-
 (function(){
-
     const fx=document.getElementById('bgFx');
-
     const garland=document.getElementById('garland');
-
     if(!fx||!garland)return;
-
     const rand=(a,b)=>a+Math.random()*(b-a);
-
     const bulbColors=['#fde047','#4ade80','#60a5fa','#f9a8d4','#ffffff'];
-
     const tiles=Math.ceil(window.innerWidth/92)+1;
-
     const offsets=[[23,17.5],[46,22],[69,17.5]];
-
     let n=0;
-
     for(let t=0;t<tiles;t++){
-
         offsets.forEach(o=>{
-
             const b=document.createElement('div');
-
             b.className='bulb';
-
             const color=bulbColors[n%bulbColors.length];
-
             b.style.left=(t*92+o[0]-5)+'px';
-
             b.style.top=(o[1]-2)+'px';
-
             b.style.background=color;
-
             b.style.color=color;
-
             b.style.animationDelay=(-rand(0,2))+'s';
-
             b.style.animationDuration=rand(1.2,2.4)+'s';
-
             garland.appendChild(b);
-
             n++;
-
         });
-
     }
-
     const glyphs=['❄','❅','❆','•','•'];
-
     for(let i=0;i<32;i++){
-
         const f=document.createElement('div');
-
         f.className='snowflake';
-
         f.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
-
         f.style.left=rand(0,100)+'%';
-
         f.style.fontSize=rand(8,22)+'px';
-
         f.style.opacity=rand(.55,1);
-
         f.style.animationDuration=rand(9,20)+'s';
-
         f.style.animationDelay=(-rand(0,20))+'s';
-
         f.style.setProperty('--sway',rand(-50,50)+'px');
-
         fx.appendChild(f);
-
     }
-
 })();
 
-// Дээш буцах товч
-
 const backToTopBtn=document.getElementById('backToTopBtn');
-
 window.addEventListener('scroll',()=>{
-
     if(window.scrollY>300){
-
         backToTopBtn.classList.add('show');
-
     }else{
-
         backToTopBtn.classList.remove('show');
-
     }
-
 });
-
 backToTopBtn.addEventListener('click',e=>{
-
     e.preventDefault();
-
     window.scrollTo({top:0,behavior:'smooth'});
-
 });
-
 </script>
-
 </body>
-
 </html>
