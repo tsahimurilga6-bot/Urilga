@@ -919,6 +919,9 @@ body {
         <a href="https://www.facebook.com/share/1DvTBRbLjf/" target="_blank" class="main-cta">
             💬 Messenger чатаар захиалах
         </a>
+        <button type="button" onclick="openAllReviews()" style="width:100%;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid #e8c766;background:rgba(232,199,102,0.16);color:#fde047;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+            💬 Сэтгэгдэл (10)
+        </button>
         <a href="mailto:tsahimurilga6@gmail.com" class="mail-btn">
             ✉️ tsahimurilga6@gmail.com руу имэйл бичих
         </a>
@@ -953,12 +956,96 @@ body {
     </div>
 </div>
 
+<!-- 10 СЭТГЭГДЭЛ ХАРАХ ЦОНХ -->
+<div id="allReviewsModal" onclick="if(event.target===this) closeAllReviews()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.86);backdrop-filter:blur(4px);z-index:9999;align-items:center;justify-content:center;padding:14px;">
+    <div style="background:#1b1226;border:1px solid #e8c766;border-radius:18px;max-width:420px;width:100%;max-height:86vh;padding:14px;position:relative;box-shadow:0 14px 36px rgba(0,0,0,0.7);display:flex;flex-direction:column;">
+        <button type="button" onclick="closeAllReviews()" style="position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(0,0,0,0.55);color:#fff;font-size:16px;cursor:pointer;">✕</button>
+        <p style="color:#fde047;font-size:14px;font-weight:700;margin:2px 0 4px;text-align:center;">💬 Үйлчлүүлэгчдийн сэтгэгдэл (10)</p>
+        <p style="color:#e8c766;font-size:11px;margin:0 0 10px;text-align:center;">Хажуу тийш гүйлгэж эсвэл дарж томруулж үзнэ үү</p>
+
+        <div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch;">
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/c4PkKyWF/IMG-0500.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 1 / 10')" alt="Сэтгэгдэл 1" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 1 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/L6GQqKSw/IMG-0501.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 2 / 10')" alt="Сэтгэгдэл 2" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 2 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/28g9qRYc/IMG-0502.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 3 / 10')" alt="Сэтгэгдэл 3" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 3 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/8PxXFQGX/IMG-0503.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 4 / 10')" alt="Сэтгэгдэл 4" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 4 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/fT1q3nsP/IMG-0504.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 5 / 10')" alt="Сэтгэгдэл 5" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 5 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/kXLYV3CL/IMG-0505.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 6 / 10')" alt="Сэтгэгдэл 6" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 6 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/gk1twFpf/IMG-0506.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 7 / 10')" alt="Сэтгэгдэл 7" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 7 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/Pr0VLsHg/IMG-0507.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 8 / 10')" alt="Сэтгэгдэл 8" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 8 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/HsFvJDHD/IMG-0509.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 9 / 10')" alt="Сэтгэгдэл 9" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 9 / 10</div>
+            </div>
+
+            <div style="flex:0 0 82%;scroll-snap-align:center;background:rgba(255,255,255,0.04);border:1px solid rgba(232,199,102,0.3);border-radius:12px;padding:8px;text-align:center;">
+                <img src="https://i.postimg.cc/3Jzfy57Q/IMG-0510.jpg" onclick="openSingleReview(this.src, 'Сэтгэгдэл 10 / 10')" alt="Сэтгэгдэл 10" style="width:100%;max-height:58vh;object-fit:contain;border-radius:8px;cursor:zoom-in;">
+                <div style="color:#fde047;font-size:11px;margin-top:6px;font-weight:600;">Сэтгэгдэл 10 / 10</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Нэг сэтгэгдлийн зургийг бүтэн томруулж харах цонх -->
+<div id="singleReviewModal" onclick="if(event.target===this) closeSingleReview()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:10000;align-items:center;justify-content:center;padding:16px;">
+    <div style="background:#1b1226;border:1px solid #e8c766;border-radius:16px;max-width:420px;width:100%;padding:12px;text-align:center;position:relative;">
+        <button type="button" onclick="closeSingleReview()" style="position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,0.25);background:rgba(0,0,0,0.6);color:#fff;font-size:16px;cursor:pointer;">✕</button>
+        <p id="singleReviewTitle" style="color:#fde047;font-size:13px;font-weight:700;margin:0 0 8px;">Сэтгэгдэл</p>
+        <img id="singleReviewImg" src="" alt="Сэтгэгдэл" style="width:100%;max-height:76vh;object-fit:contain;border-radius:10px;">
+    </div>
+</div>
+
 <script>
 function openGuestExample() {
     document.getElementById('guestExampleModal').style.display = 'flex';
 }
 function closeGuestExample() {
     document.getElementById('guestExampleModal').style.display = 'none';
+}
+function openAllReviews() {
+    document.getElementById('allReviewsModal').style.display = 'flex';
+}
+function closeAllReviews() {
+    document.getElementById('allReviewsModal').style.display = 'none';
+}
+function openSingleReview(src, title) {
+    document.getElementById('singleReviewImg').src = src;
+    document.getElementById('singleReviewTitle').textContent = title || 'Сэтгэгдэл';
+    document.getElementById('singleReviewModal').style.display = 'flex';
+}
+function closeSingleReview() {
+    document.getElementById('singleReviewModal').style.display = 'none';
 }
 
 function scrollToSection(sectionId) {
