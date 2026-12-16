@@ -1187,6 +1187,46 @@ backToTopBtn.addEventListener('click',e=>{
     e.preventDefault();
     window.scrollTo({top:0,behavior:'smooth'});
 });
+</script> 
+    <style>
+.floating-dock{width:92%;max-width:420px}
+.floating-dock .dock-item{flex:1;background:none;border:0}
+.dock-icon{font-size:19px;line-height:22px;height:22px}
+</style>
+
+<script>
+(function(){
+  // Шаргал унадаг эффектийг устгах
+  document.getElementById('sparkles').remove();
+
+  const dock = document.querySelector('.floating-dock');
+  const order = document.getElementById('floatingOrder');
+  const btn = document.getElementById('musicBtn');
+  const music = document.getElementById('bgMusic');
+  const item = (icon, text) =>
+    '<span class="dock-icon">' + icon + '</span>' + text;
+
+  // Захиалах товчийг доод цэс рүү
+  order.className = 'dock-item';
+  order.innerHTML = item('💬', 'Захиалах');
+  dock.appendChild(order);
+
+  // Хөгжмийн товчийг доод цэс рүү
+  btn.className = 'dock-item';
+  btn.innerHTML = item('🎵', 'Хөгжим');
+  dock.appendChild(btn);
+
+  window.toggleMusic = function(){
+    if (music.paused) {
+      music.play().then(() => btn.innerHTML = item('🔊', 'Хөгжим'))
+                  .catch(() => {});
+    } else {
+      music.pause();
+      btn.innerHTML = item('🎵', 'Хөгжим');
+    }
+  };
+})();
 </script>
+
 </body>
 </html>
