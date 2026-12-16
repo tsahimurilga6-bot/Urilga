@@ -1268,6 +1268,50 @@ backToTopBtn.addEventListener('click',e=>{
 .cat-name{text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .cat-xmas .cat-name{text-shadow:none}
 </style>
+<style>
+.countdown{text-align:center;padding:12px;border-radius:16px;
+  font-size:14px;font-weight:700;color:#9f1239;
+  background:linear-gradient(135deg,#fff7ed,#fde2c8)}
+.countdown b{font-size:22px}
+.v-card-info{height:auto}
+.share-btn{width:100%;padding:8px;border-radius:12px;
+  border:1px solid #e8c766;background:none;
+  color:#fde047;font-size:12px;font-weight:700}
+</style>
+
+<script>
+(function(){
+  // Шинэ жил хүртэлх өдөр (зөвхөн 12-р сард)
+  const now = new Date();
+  if (now.getMonth() === 11) {
+    const days = 32 - now.getDate();
+    const box = document.createElement('div');
+    box.className = 'countdown';
+    box.innerHTML = '🎄 Шинэ жил хүртэл <b>' + days +
+      '</b> хоног<br>Урилгаа эртхэн захиалаарай';
+    document.getElementById('categoriesHeading').before(box);
+  }
+
+  // Найздаа илгээх
+  document.querySelectorAll('.v-card').forEach(card => {
+    const url = card.querySelector('.mini-action-btn').href;
+    const title = card.querySelector('.v-card-title').textContent;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'share-btn';
+    btn.textContent = '📤 Найздаа илгээх';
+    btn.onclick = () => {
+      if (navigator.share) {
+        navigator.share({title, url}).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(url)
+          .then(() => alert('Линк хуулагдлаа'));
+      }
+    };
+    card.querySelector('.v-card-info').appendChild(btn);
+  });
+})();
+</script>
 
 </body>
 </html>
