@@ -1224,7 +1224,16 @@ backToTopBtn.addEventListener('click',e=>{
       music.pause();
       btn.innerHTML = item('🎵', 'Хөгжим');
     }
+ };
+      // Загварууд → Төлбөр, нөхцөл
+  const price = dock.querySelectorAll('.dock-item')[1];
+  price.innerHTML = item('💰', 'Төлбөр, нөхцөл');
+  price.onclick = function(){
+    document.getElementById('orderBox')
+      .scrollIntoView({behavior:'smooth'});
+    return false;
   };
+
 })();
 </script>
 
