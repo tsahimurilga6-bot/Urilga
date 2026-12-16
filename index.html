@@ -1246,6 +1246,28 @@ backToTopBtn.addEventListener('click',e=>{
 
 })();
 </script>
+<style>
+.cat-card{position:relative;overflow:hidden;min-height:118px;
+  box-shadow:0 8px 18px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.35)}
+/* дээд талын гялбаа */
+.cat-card::before{content:"";position:absolute;inset:0 0 50% 0;
+  background:linear-gradient(rgba(255,255,255,.22),transparent);
+  pointer-events:none}
+/* булангийн чимэглэл тойрог */
+.cat-card::after{content:"";position:absolute;width:90px;height:90px;
+  right:-30px;bottom:-35px;border-radius:50%;
+  background:rgba(255,255,255,.12);
+  box-shadow:0 0 0 14px rgba(255,255,255,.07);
+  pointer-events:none}
+.cat-icon{font-size:28px;padding:8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.35)}
+.cat-xmas .cat-icon{background:rgba(159,18,57,.1);
+  border-color:rgba(159,18,57,.25)}
+.cat-name{text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.cat-xmas .cat-name{text-shadow:none}
+</style>
 
 </body>
 </html>
