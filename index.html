@@ -1233,6 +1233,16 @@ backToTopBtn.addEventListener('click',e=>{
       .scrollIntoView({behavior:'smooth'});
     return false;
   };
+  // Messenger, имэйл товчийг хасаж, залгах товч нэмэх
+  const box = document.getElementById('orderBox');
+  box.querySelector('.main-cta').remove();
+  box.querySelector('.mail-btn').remove();
+
+  const call = document.createElement('a');
+  call.href = 'tel:80551860';
+  call.className = 'main-cta';
+  call.textContent = '📞 Холбогдох утас: 80551860';
+  box.appendChild(call);
 
 })();
 </script>
