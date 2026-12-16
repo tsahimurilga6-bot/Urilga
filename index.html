@@ -1364,6 +1364,39 @@ backToTopBtn.addEventListener('click',e=>{
   tick();
 })();
 </script>
+<style>
+.categories-grid .cat-card{
+  position:relative;overflow:hidden;height:150px;
+  padding:10px;justify-content:flex-end;
+  background:#5c0a18!important;
+  border:1px solid #e8c766!important}
+.cat-card .cover{position:absolute;inset:0;
+  width:100%;height:100%;object-fit:cover}
+.categories-grid .cat-card::before{content:none}
+.categories-grid .cat-card::after{content:"";
+  position:absolute;inset:0;width:auto;height:auto;
+  border-radius:0;box-shadow:none;
+  background:linear-gradient(transparent 35%,rgba(60,4,14,.95))}
+.categories-grid .cat-icon{display:none}
+.categories-grid .cat-card .cat-name{position:relative;
+  z-index:1;color:#fff;font-size:13px}
+</style>
+
+<script>
+document.querySelectorAll('.cat-card').forEach(card => {
+  const id = card.getAttribute('onclick').split("'")[1];
+  const imgs = document.getElementById(id)
+    .parentElement.querySelectorAll('.v-card-media img');
+  // хүүгийн ангилалд 2 дахь зургийг авна
+  const pick = id === 'tursunHuuSection' ? imgs[1] : imgs[0];
+  if (!pick) return;
+  const cover = document.createElement('img');
+  cover.className = 'cover';
+  cover.src = pick.src;
+  cover.alt = '';
+  card.prepend(cover);
+});
+</script>
 
 </body>
 </html>
