@@ -10,7 +10,8 @@
 <meta property="og:image" content="https://invite-xi-ashen.vercel.app/preview.PNG">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://amethyst-drum.vercel.app">
+<meta property="og:url" <meta property="og:url" content="https://invite-xi-ashen.vercel.app">
+
 <meta name="twitter:card" content="summary_large_image">
 <style>
 * {
@@ -1408,6 +1409,65 @@ document.querySelectorAll('.cat-card').forEach(card => {
   cover.alt = '';
   card.prepend(cover);
 });
+</script>
+<!-- ШИНЭ ДИЗАЙН -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*:not(.brand-header h1){font-family:Manrope,sans-serif}
+body{background:#4a0714!important;animation:none}
+.brand-header h1{font-family:Lobster,cursive!important;font-size:44px}
+.container{gap:16px}
+.section-heading{font-size:18px;color:#fff!important;scroll-margin-top:60px}
+/* загварууд 2 баганаар */
+.v-card-slider{display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0}
+.v-card-slider .v-card{min-width:0;width:auto!important;max-width:none!important;border-radius:16px;
+  background:#fff8ef!important;border:0!important;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.v-card .v-card-media{padding:6px;background:none!important;border:0}
+.v-card .v-card-info{background:none!important;padding:4px 8px 10px;gap:6px;flex:1}
+.v-card-title{color:#3b0711;min-height:35px}
+.mini-action-btn{background:#8e1534!important;color:#fff;box-shadow:none!important}
+.share-btn{border:0;color:#8e1534;padding:4px}
+/* дээд ангиллын цэс */
+.quick{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;
+  padding:10px 0;background:#4a0714;scrollbar-width:none}
+.quick button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid #e8c766;
+  background:none;color:#fff;font-size:12px;font-weight:700}
+/* захиалгын алхам */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.steps div{background:#fff8ef;color:#3b0711;border-radius:14px;padding:10px 6px;font-size:11px;font-weight:700}
+.steps b{display:block;font-size:22px;color:#8e1534}
+.container{animation:none}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('img').forEach(i => i.loading = 'lazy');
+  const container = document.querySelector('.container');
+  const search = document.querySelector('.search-box');
+
+  const steps = document.createElement('div');
+  steps.className = 'steps';
+  steps.innerHTML = '<div><b>1</b>Загвараа сонгоно</div>' +
+    '<div><b>2</b>Мэдээллээ илгээнэ</div>' +
+    '<div><b>3</b>1–2 цагт бэлэн болно</div>';
+  search.before(steps);
+
+  const quick = document.createElement('div');
+  quick.className = 'quick';
+  document.querySelectorAll('.cat-card').forEach(card => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = card.querySelector('.cat-icon').textContent + ' ' +
+      card.querySelector('.cat-name').textContent;
+    b.onclick = () => {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      filterInvitations();
+      scrollToSection(card.getAttribute('onclick').split("'")[1]);
+    };
+    quick.appendChild(b);
+  });
+  container.querySelector('.invitation-section').before(quick);
+})();
 </script>
 
 </body>
